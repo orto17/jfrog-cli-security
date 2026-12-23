@@ -437,9 +437,9 @@ func TestIsCachedWithoutVerification(t *testing.T) {
 	}
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			t.Setenv(jfrogCliSkipDependenciesChecksumVerificationEnvVariable, tc.envValue)
+			t.Setenv(JfrogCliSkipDependenciesChecksumVerificationEnvVariable, tc.envValue)
 			if !tc.envSet {
-				require.NoError(t, os.Unsetenv(jfrogCliSkipDependenciesChecksumVerificationEnvVariable))
+				require.NoError(t, os.Unsetenv(JfrogCliSkipDependenciesChecksumVerificationEnvVariable))
 			}
 			assert.Equal(t, tc.expected, IsCachedWithoutVerification("test", "1.0.0", tc.executablePath))
 		})

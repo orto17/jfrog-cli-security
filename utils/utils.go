@@ -63,7 +63,7 @@ const (
 
 	IsAllowEmojis = "JF_ALLOW_EMOJIS"
 
-	jfrogCliSkipDependenciesChecksumVerificationEnvVariable = "JFROG_CLI_SKIP_DEPENDENCIES_CHECKSUM_VERIFICATION"
+	JfrogCliSkipDependenciesChecksumVerificationEnvVariable = "JFROG_CLI_SKIP_DEPENDENCIES_CHECKSUM_VERIFICATION"
 )
 
 var (
@@ -441,23 +441,23 @@ func GetGitRepoUrlKey(gitRepoHttpsCloneUrl string) string {
 }
 
 func IsCachedWithoutVerification(resourceName, expectedVersion, executablePath string) bool {
-	value := os.Getenv(jfrogCliSkipDependenciesChecksumVerificationEnvVariable)
+	value := os.Getenv(JfrogCliSkipDependenciesChecksumVerificationEnvVariable)
 	if value == "" {
 		return false
 	}
 	skip, err := strconv.ParseBool(value)
 	if err != nil {
-		log.Warn(fmt.Sprintf("Invalid value '%s' for %s, expected true or false. Verifying the '%s' remotely.", value, jfrogCliSkipDependenciesChecksumVerificationEnvVariable, resourceName))
+		log.Warn(fmt.Sprintf("Invalid value '%s' for %s, expected true or false. Verifying the '%s' remotely.", value, JfrogCliSkipDependenciesChecksumVerificationEnvVariable, resourceName))
 		return false
 	}
 	if !skip {
 		return false
 	}
 	if exists, err := fileutils.IsFileExists(executablePath, false); err != nil || !exists {
-		log.Warn(fmt.Sprintf("%s is enabled, but the '%s' executable was not found in the cache. Downloading it.", jfrogCliSkipDependenciesChecksumVerificationEnvVariable, resourceName))
+		log.Warn(fmt.Sprintf("%s is enabled, but the '%s' executable was not found in the cache. Downloading it.", JfrogCliSkipDependenciesChecksumVerificationEnvVariable, resourceName))
 		return false
 	}
-	log.Warn(fmt.Sprintf("Using the cached '%s' without remote verification (%s). It is not verified to be version %s. After a CLI upgrade, replace the cached dependency, otherwise an outdated version is used.", resourceName, jfrogCliSkipDependenciesChecksumVerificationEnvVariable, expectedVersion))
+	log.Warn(fmt.Sprintf("Using the cached '%s' without remote verification (%s). It is not verified to be version %s. After a CLI upgrade, replace the cached dependency, otherwise an outdated version is used.", resourceName, JfrogCliSkipDependenciesChecksumVerificationEnvVariable, expectedVersion))
 	return true
 }
 
